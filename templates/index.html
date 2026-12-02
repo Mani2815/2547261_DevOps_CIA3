@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ data.app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-top">
+        <span class="badge-accent">DevOps CIA 3</span>
+        <span class="status-pill">{{ data.status }}</span>
+      </div>
+      <h1>{{ data.app_name }}</h1>
+      <p class="subtitle">Kubernetes &amp; Docker Application Status Dashboard</p>
+    </header>
+
+    <section class="grid" aria-label="Application Status Details">
+      <article class="card">
+        <span class="label">Application Name</span>
+        <p class="value">{{ data.app_name }}</p>
+      </article>
+
+      <article class="card">
+        <span class="label">Running Status</span>
+        <p class="value value-accent">{{ data.status }}</p>
+      </article>
+
+      <article class="card">
+        <span class="label">Environment</span>
+        <p class="value">{{ data.app_env }}</p>
+      </article>
+
+      <article class="card">
+        <span class="label">Version</span>
+        <p class="value mono">{{ data.app_version }}</p>
+      </article>
+
+      <article class="card">
+        <span class="label">Pod Hostname</span>
+        <p class="value mono">{{ data.hostname }}</p>
+      </article>
+
+      <article class="card">
+        <span class="label">ConfigMap Status</span>
+        <p class="value {% if data.configmap_loaded %}state-ok{% else %}state-warn{% endif %}">
+          {% if data.configmap_loaded %}Loaded (app-config){% else %}Not Loaded (Using Defaults){% endif %}
+        </p>
+      </article>
+
+      <article class="card card-wide">
+        <span class="label">Secret Credentials</span>
+        <p class="value {% if data.secrets_configured %}state-ok{% else %}state-warn{% endif %}">
+          {% if data.secrets_configured %}Configured (Credentials Present, Hidden){% else %}Not Configured{% endif %}
+        </p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Endpoints:</span>
+      <a href="/health">/health</a>
+      <a href="/config">/config</a>
+    </footer>
+  </main>
+</body>
+</html>

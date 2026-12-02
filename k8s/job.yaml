@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: app-job
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: health-check
+          image: busybox:1.36
+          command:
+            - /bin/sh
+            - -c
+            - |
+              echo "Execution Timestamp: $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+              if response=$(wget -qO- -T 5 http://web-service/health); then
+                echo "Health Response: $response"
+                echo "Health check succeeded. Job completed successfully."
+              else
+                echo "Health check failed against http://web-service/health" >&2
+                exit 1
+              fi

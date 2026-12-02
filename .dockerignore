@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.git/
+.gitignore
+.venv/
+venv/
+k8s/
+README.md
+COMMANDS.md
